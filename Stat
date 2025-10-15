@@ -1,0 +1,17 @@
+-- LocalScript inside the TextButton
+local button = script.Parent -- Refers to the button this script is inside
+local Players = game:GetService("Players")
+
+-- Function to handle button click
+button.MouseButton1Click:Connect(function()
+	local player = Players.LocalPlayer -- Get the player who clicked
+	if player then
+		local leaderstats = player:FindFirstChild("leaderstats")
+		if leaderstats then
+			local speed = leaderstats:FindFirstChild("Speed")
+			if speed then
+				speed.Value = speed.Value + 1000000 -- Add 1,000,000 to Speed
+			end
+		end
+	end
+end)
